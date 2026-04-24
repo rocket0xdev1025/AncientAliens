@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ancient Aliens</title>
+    <script src="https://cdn.tailwindcss.com">
+      function toggleFAQ(btn){
+        const all = document.querySelectorAll('.faq-content');
+        const allBtns = document.querySelectorAll('#faq button');
+        const allPanels = document.querySelectorAll('#faq .panel');
+
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const panel = btn.parentElement;
+
+        const isOpen = content.classList.contains('open');
+
+        all.forEach(el=>el.classList.remove('open'));
+        allBtns.forEach(b=>{
+          const i = b.querySelector('.faq-icon');
+          if(i){
+            i.innerText='+';
+            i.classList.remove('open');
+          }
+        });
+        allPanels.forEach(p=>p.classList.remove('faq-active'));
+
+        if(!isOpen){
+          content.classList.add('open');
+          icon.innerText='-';
+          icon.classList.add('open');
+          panel.classList.add('faq-active');
+
+          setTimeout(()=>{
+            panel.scrollIntoView({behavior:'smooth', block:'center'});
+          },200);
+
+          playSound();
+        }
+      }
+
+      // keyboard accessibility
+      document.querySelectorAll('#faq button').forEach(btn=>{
+        btn.addEventListener('keydown', e=>{
+          if(e.key==='Enter' || e.key===' '){
+            e.preventDefault();
+            toggleFAQ(btn);
+          }
+        });
+      }););
+        allPanels.forEach(p=>p.classList.remove('faq-active'));
+
+        // open clicked
+        if(!isOpen){
+          content.classList.add('open');
+          icon.innerText = '-';
+          panel.classList.add('faq-active');
+
+          // scroll into view smoothly
+          setTimeout(()=>{
+            panel.scrollIntoView({behavior:'smooth', block:'center'});
+          },200);
+
+          // optional subtle sound
+          playSound();
+        }
+      });
+
+        // open clicked if not already open
+        if(!isOpen){
+          content.classList.add('open');
+          icon.innerText = '-';
+        }
+      } else {
+          icon.innerText = '-';
+        }
+      }
+
+      // SCROLL REVEAL
+
+
+
+
+      // SMOOTH SCROLL NAV
+      function scrollToSection(id){
+        if(id==='top'){
+          window.scrollTo({top:0, behavior:'smooth'});
+          return;
+        }
+        const el = document.getElementById(id);
+        if(el){
+          el.scrollIntoView({behavior:'smooth'});
+        }
+      }
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Orbitron", sans-serif;
+        background: #000;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      .hero {
+        background: url("bg2.png") center/cover no-repeat;
+        position: relative;
+      }
+
+      .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle, rgba(0, 0, 0, 0), #000 80%);
+      }
+
+      .lightning {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at center,
+          rgba(124, 255, 0, 0.15),
+          transparent 60%
+        );
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      .beam {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 300px;
+        height: 400px;
+        background: linear-gradient(
+          to bottom,
+          rgba(124, 255, 0, 0.4),
+          transparent
+        );
+        filter: blur(40px);
+        z-index: 1;
+      }
+
+      .logo {
+        filter: drop-shadow(0 0 60px #7cff00);
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .glow {
+        box-shadow: 0 0 30px #7cff00;
+      }
+
+      .ticker {
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .ticker span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: scroll 18s linear infinite;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      /* FAQ animation */
+      .faq-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, opacity 0.25s ease;
+        opacity: 0;
+      }
+      .faq-content.open {
+        max-height: 200px;
+        opacity: 1;
+      }
+
+      /* active FAQ glow */
+      .faq-active {
+        box-shadow: 0 0 25px #7cff00;
+        border-color: #7cff00;
+      }
+
+      /* hover glow */
+      #faq .panel {
+        position: relative;
+        border: 1px solid #7cff00;
+        border-radius: 14px;
+        transition: all 0.2s ease;
+      }
+
+      /* FIX: inner glow layer */
+      /* removed glow layer to fix click issues */
+      #faq .panel > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      #faq .panel:hover::before {
+        box-shadow: 0 0 25px #7cff00;
+      }
+
+      /* hover effect removed for stability */
+
+      #faq .panel:hover {
+        box-shadow: 0 0 25px #7cff00;
+        border-color: #7cff00;
+      }
+
+      /* icon rotate */
+      .faq-icon {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .faq-icon.open {
+        transform: rotate(180deg);
+      }
+
+      .panel {
+        background: rgba(0, 0, 0, 0.75);
+        border: 1px solid #7cff00;
+        border-radius: 14px;
+      }
+
+      /* NEW: smooth hover + selection */
+      button {
+        transition: all 0.25s ease;
+      }
+      button:hover {
+        transform: scale(1.07);
+        box-shadow: 0 0 35px #7cff00;
+      }
+      ::selection {
+        background: #7cff00;
+        color: black;
+      }
+
+      /* SCROLL REVEAL */
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* PARALLAX */
+
+      /* ABOUT premium background */
+      #about {
+        background: radial-gradient(
+            circle at top,
+            rgba(124, 255, 0, 0.08),
+            transparent 60%
+          ),
+          url("bg1.png") center/cover no-repeat;
+        position: relative;
+        width: 100%;
+      }
+
+      #about::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 0;
+      }
+
+      #about > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* refined panels */
+      #about .panel {
+        background: rgba(0, 0, 0, 0.75);
+        border: 1px solid rgba(124, 255, 0, 0.35);
+        border-radius: 14px;
+        backdrop-filter: blur(6px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAV -->
+    <nav class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+      <h1 class="text-xl font-bold">ANCIENT ALIENS</h1>
+      <div class="hidden md:flex gap-6 text-sm">
+        <a href="#" onclick="scrollToSection('top')">HOME</a>
+        <a href="#about" onclick="scrollToSection('about')">ABOUT</a>
+        <a href="#tokenomics" onclick="scrollToSection('tokenomics')"
+          >TOKENOMICS</a
+        >
+        <a href="#buy" onclick="scrollToSection('buy')">HOW TO BUY</a>
+      </div>
+      <a
+        href="https://pump.fun/coin/7x1yBETixdQYcZ7vj1DMpGbJZUP63UjNFAim8Tkdpump"
+        target="_blank"
+      >
+        <button
+          onclick="playSound()"
+          class="bg-lime-400 text-black px-5 py-2 rounded-full glow"
+        >
+          BUY NOW
+        </button>
+      </a>
+    </nav>
+
+    <!-- TICKER -->
+    <div class="ticker bg-black/80 py-2 text-lime-300 text-sm">
+      <span
+        >👽 Ancient tech. Future gains. • 👽 The signal was always there. • 👽
+        Aliens don’t sell. • 👽 Beam me up… I bought the dip •</span
+      >
+    </div>
+
+    <!-- HERO -->
+    <section class="hero min-h-screen flex items-center justify-center">
+      <div class="overlay"></div>
+      <div class="lightning"></div>
+      <div class="beam"></div>
+
+      <div
+        class="relative z-10 grid md:grid-cols-3 gap-6 items-center max-w-7xl w-full px-6"
+      >
+        <!-- LEFT PANEL -->
+        <div class="panel p-5 space-y-3">
+          <h3 class="text-lime-400">TOKEN CONTRACT</h3>
+          <div class="relative">
+            <input
+              id="contractAddress"
+              value="7x1yBETixdQYcZ7vj1DMpGbJZUP63UjNFAim8Tkdpump"
+              readonly
+              class="w-full bg-black/50 p-2 pr-10 rounded text-sm"
+            />
+            <button
+              onclick="copyContract(event)"
+              class="absolute right-2 top-1/2 -translate-y-1/2 text-lime-400"
+            >
+              📋
+            </button>
+          </div>
+          <button
+            onclick="copyContract(event)"
+            class="w-full bg-lime-400 text-black py-2 rounded"
+          >
+            COPY
+          </button>
+          <a href="https://solscan.io/token/YOUR_CONTRACT" target="_blank">
+            <button class="w-full border border-lime-400 py-2 rounded">
+              VIEW ON SOLSCAN
+            </button>
+          </a>
+        </div>
+
+        <!-- CENTER LOGO -->
+        <div class="text-center">
+          <img
+            src="alien-globe.png"
+            class="logo w-[350px] md:w-[550px] lg:w-[700px] mx-auto relative z-10"
+          />
+
+          <h1 class="text-4xl md:text-6xl font-extrabold mt-6">
+            ANCIENT <span class="text-lime-400">ALIENS</span>
+          </h1>
+
+          <p class="text-gray-300 mt-3 max-w-md mx-auto">
+            They built the pyramids. Now they control the blockchain.
+          </p>
+
+          <div class="flex gap-4 justify-center mt-6 flex-wrap">
+            <a
+              href="https://pump.fun/coin/7x1yBETixdQYcZ7vj1DMpGbJZUP63UjNFAim8Tkdpump"
+              target="_blank"
+            >
+              <button
+                onclick="playSound()"
+                class="bg-lime-400 text-black px-8 py-3 rounded-full glow"
+              >
+                BUY NOW 🚀
+              </button>
+            </a>
+            <a
+              href="https://dexscreener.com/solana/7tuullovpr9edtjohvgzqzmwsejjngzjbbsryufcofyu"
+              target="_blank"
+            >
+              <button class="border border-lime-400 px-8 py-3 rounded-full">
+                VIEW CHART
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="panel p-5">
+          <h3 class="text-lime-400 mb-3">DEXSCREENER</h3>
+          <p class="text-2xl text-lime-400" id="price">$0.00004269</p>
+          <div class="text-sm text-gray-400">Liquidity: $1.4M</div>
+          <div class="text-sm text-gray-400">Volume: $3.7M</div>
+          <div class="text-sm text-gray-400">Market Cap: $42M</div>
+          <iframe
+            class="w-full h-[220px] mt-4 rounded"
+            src="https://dexscreener.com/solana/7tuullovpr9edtjohvgzqzmwsejjngzjbbsryufcofyu"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="w-full px-6 py-24 text-center">
+      <h2
+        class="text-4xl md:text-6xl font-extrabold mb-8 tracking-wider leading-tight"
+      >
+        ABOUT
+        <span class="text-lime-400 drop-shadow-[0_0_20px_#7CFF00]"
+          >ANCIENT ALIENS</span
+        >
+      </h2>
+
+      <p
+        class="text-gray-400 max-w-3xl mx-auto mb-16 text-lg leading-relaxed tracking-wide"
+      >
+        Long before recorded history, ancient aliens visited Earth and taught
+        early humans how to build civilizations. From structures to systems,
+        guiding them in ways we still don’t fully understand. As time passed,
+        their presence faded into myth, but their influence remained in the
+        foundations of society. Then in recent years, something new appeared.
+        Bitcoin, a system so advanced and perfectly timed that some believe
+        Satoshi Nakamoto might not be human at all. Maybe the same beings who
+        once taught us how to build civilizations have returned… this time,
+        teaching us how to build a new kind of world. That’s why $ALIENS was
+        created to represent this idea, a fusion of past knowledge and future
+        innovation, where community, curiosity, and belief come together to
+        build something beyond what we know.
+      </p>
+
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <!-- MODEL IMAGE -->
+        <div class="flex justify-center">
+          <img
+            src="alien-model-about.png"
+            class="w-[380px] md:w-[520px] lg:w-[650px] max-w-none drop-shadow-[0_0_60px_#7CFF00]"
+          />
+        </div>
+
+        <div class="grid gap-6">
+          <div class="panel p-8 text-left">
+            <h3 class="text-xl text-lime-400 mb-3 font-semibold tracking-wide">
+              👽 ORIGIN
+            </h3>
+            <p class="text-gray-400">
+              Whispers of extraterrestrial intelligence shaped early
+              civilizations. Now, that signal returns through blockchain.
+            </p>
+          </div>
+
+          <div class="panel p-8 text-left">
+            <h3 class="text-xl text-lime-400 mb-3 font-semibold tracking-wide">
+              🚀 MISSION
+            </h3>
+            <p class="text-gray-400">
+              To create a viral, community-driven ecosystem that dominates the
+              memecoin space.
+            </p>
+          </div>
+
+          <div class="panel p-8 text-left">
+            <h3 class="text-xl text-lime-400 mb-3 font-semibold tracking-wide">
+              🛸 VISION
+            </h3>
+            <p class="text-gray-400">
+              A future where Ancient Aliens becomes a cultural icon in crypto
+              and beyond.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKENOMICS -->
+    <section id="tokenomics" class="w-full py-24 relative">
+      <!-- background -->
+      <div
+        class="absolute inset-0 -z-10"
+        style="background: url('bg3.png') center/cover no-repeat"
+      ></div>
+      <div class="absolute inset-0 -z-10 bg-black/70"></div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <!-- LEFT: MODEL -->
+        <div class="flex justify-center md:justify-start">
+          <img
+            src="alien-tokenomics-model.png"
+            class="w-[400px] md:w-[550px] lg:w-[650px] drop-shadow-[0_0_60px_#7CFF00]"
+          />
+        </div>
+
+        <!-- RIGHT: CONTENT -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-10">
+            TOKENOMICS <span class="text-lime-400">$ALIENS</span>
+          </h2>
+
+          <div class="space-y-6">
+            <!-- BAR -->
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span>Community</span><span>100%</span>
+              </div>
+              <div class="w-full h-3 bg-black/50 rounded">
+                <div class="h-3 bg-lime-400 rounded" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="text-sm text-gray-400 mt-4">
+              100% community-driven. No team allocation. No insider advantage.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 mt-10">
+            <div class="panel p-6 text-center">
+              Supply<br /><span class="text-lime-400">1B</span>
+            </div>
+            <div class="panel p-6 text-center">
+              Tax<br /><span class="text-lime-400">0%</span>
+            </div>
+            <div class="panel p-6 text-center">
+              LP<br /><span class="text-lime-400">Locked</span>
+            </div>
+            <div class="panel p-6 text-center">
+              Chain<br /><span class="text-lime-400">Solana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO BUY -->
+    <section id="buy" class="w-full py-24 relative">
+      <!-- background -->
+      <div
+        class="absolute inset-0 -z-10"
+        style="background: url('bg4.png') center/cover no-repeat"
+      ></div>
+      <div class="absolute inset-0 -z-10 bg-black/70"></div>
+
+      <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <!-- LEFT CONTENT -->
+        <div>
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-10">
+            HOW TO BUY <span class="text-lime-400">$ALIENS</span>
+          </h2>
+
+          <div class="space-y-6">
+            <div class="panel p-6 flex gap-4 items-start">
+              <div class="text-lime-400 text-2xl">1</div>
+              <div>
+                <h3 class="text-lg font-semibold">Create Wallet</h3>
+                <p class="text-gray-400">
+                  Download Phantom or any Solana wallet.
+                </p>
+              </div>
+            </div>
+
+            <div class="panel p-6 flex gap-4 items-start">
+              <div class="text-lime-400 text-2xl">2</div>
+              <div>
+                <h3 class="text-lg font-semibold">Get SOL</h3>
+                <p class="text-gray-400">
+                  Buy SOL from exchange and send to wallet.
+                </p>
+              </div>
+            </div>
+
+            <div class="panel p-6 flex gap-4 items-start">
+              <div class="text-lime-400 text-2xl">3</div>
+              <div>
+                <h3 class="text-lg font-semibold">Swap</h3>
+                <p class="text-gray-400">
+                  Use DEX like Raydium or Jupiter to swap.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="playSound()"
+            class="mt-8 bg-lime-400 text-black px-8 py-3 rounded-full glow"
+          >
+            BUY NOW 🚀
+          </button>
+        </div>
+
+        <!-- RIGHT MODEL -->
+        <div class="flex justify-center md:justify-end">
+          <img
+            src="alien-howto-model.png"
+            class="w-[400px] md:w-[550px] lg:w-[650px] drop-shadow-[0_0_60px_#7CFF00]"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE BAR -->
+    <section class="grid md:grid-cols-4 gap-4 p-6 max-w-6xl mx-auto">
+      <div class="panel text-center">👽 COMMUNITY STRONG</div>
+      <div class="panel text-center">📈 PURE MEME ENERGY</div>
+      <div class="panel text-center">🔥 NO TAX</div>
+      <div class="panel text-center">🛸 LIQUIDITY LOCKED</div>
+    </section>
+
+    <footer class="text-center py-8 text-gray-500">
+      © 2026 Ancient Aliens
+    </footer>
+
+    <audio
+      id="alienSound"
+      src="https://www.soundjay.com/buttons/sounds/button-16.mp3"
+    ></audio>
+
+    <script>
+      // =============================
+      // CORE INTERACTIONS (CLEAN)
+      // =============================
+
+      // Sound
+      function playSound() {
+        const audio = document.getElementById("alienSound");
+        if (audio) audio.play();
+      }
+
+      // Copy Contract
+      function copyContract(e) {
+        const input = document.getElementById("contractAddress");
+        const btn = e.currentTarget;
+
+        if (!input) return;
+
+        const text = input.value;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => feedback(btn));
+        } else {
+          input.select();
+          document.execCommand("copy");
+          feedback(btn);
+        }
+      }
+
+      function feedback(btn) {
+        const original = btn.innerText;
+        btn.innerText = "COPIED ✓";
+        btn.classList.add("bg-green-400");
+
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove("bg-green-400");
+        }, 1500);
+      }
+
+      // Smooth Scroll Navigation
+      function scrollToSection(id) {
+        if (id === "top") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      // Live Price Simulation (safe + optional)
+      setInterval(() => {
+        const priceEl = document.getElementById("price");
+        if (!priceEl) return;
+
+        let base = 0.00004269;
+        let change = (Math.random() - 0.5) * 0.000002;
+        priceEl.innerText = "$" + (base + change).toFixed(8);
+      }, 2000);
+    </script>
+  </body>
+</html>
